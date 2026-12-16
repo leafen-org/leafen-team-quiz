@@ -112,6 +112,12 @@ export async function joinRoom(name) {
   socket.onclose = () => { for (const listener of closes) listener(); };
   return new Promise((resolve, reject) => {
     socket.onopen = () => {
+      // The room's server opens by asking each socket what it holds of the
+      // room's shared document, and closes a socket that has sent nothing
+      // within thirty seconds; so this one, which only listens until it
+      // sends, answers at once, as every y-websocket client does: a sync
+      // step 2 (types 0 and 1) whose update is empty.
+      socket.send(new Uint8Array([0, 1, 2, 0, 0]));
       for (const text of waiting.splice(0)) socket.send(frame(text));
       resolve({
         send: (text) => { if (socket.readyState === WebSocket.OPEN) socket.send(frame(text)); else waiting.push(text); },
