@@ -15,6 +15,7 @@ const words = {
     yourName: "Your name", enter: "Enter", waiting: "Waiting for the host to begin…", answered: "Answered", of: "of",
     correct: "Right!", wrong: "Not this time.", board: "Scores", over: "The game is over", back: "Back", points: "points",
     left: "left", removeAsk: "Remove this quiz?", failed: "That didn't work: ",
+    questions: (count) => `${count} ${count === 1 ? "question" : "questions"}`,
   },
   ko: {
     title: "팀 퀴즈", newQuiz: "새 퀴즈", edit: "편집", start: "게임 시작", remove: "지우기", none: "아직 퀴즈가 없습니다.",
@@ -26,6 +27,7 @@ const words = {
     yourName: "이름", enter: "들어가기", waiting: "진행자가 시작하기를 기다리는 중…", answered: "답함", of: "/",
     correct: "정답!", wrong: "아쉬워요.", board: "점수", over: "게임이 끝났습니다", back: "돌아가기", points: "점",
     left: "남음", removeAsk: "이 퀴즈를 지울까요?", failed: "되지 않았습니다: ",
+    questions: (count) => `문제 ${count}개`,
   },
 };
 
@@ -68,7 +70,7 @@ async function home() {
   try {
     const { quizzes } = await run("quizzes");
     const list = quizzes.length ? quizzes.map((quiz) => el("div", { class: "card" },
-      el("strong", {}, quiz.title), el("span", { class: "muted" }, ` · ${quiz.questions.length} ${say.question}`),
+      el("strong", {}, quiz.title), el("span", { class: "muted" }, ` · ${say.questions(quiz.questions.length)}`),
       el("div", { class: "row" },
         el("button", { class: "main", onclick: () => host(quiz) }, say.start),
         el("button", { onclick: () => editor(quiz) }, say.edit),

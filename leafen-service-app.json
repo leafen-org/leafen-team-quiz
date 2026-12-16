@@ -13,7 +13,8 @@
   },
   "developer": {
     "name": "Leafen",
-    "url": "https://leafen.org"
+    "url": "https://leafen.org",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556"
   },
   "icon": "ui/icon.svg",
   "screen": "ui/index.html",
