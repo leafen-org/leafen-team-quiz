@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "app.leafen.team-quiz",
+  "slug": "team-quiz",
+  "version": "1.0.0",
+  "name": {
+    "en": "Team Quiz",
+    "ko": "팀 퀴즈"
+  },
+  "description": {
+    "en": "Live quizzes for a team: everyone answers on their own screen, guests too.",
+    "ko": "팀이 함께하는 실시간 퀴즈 — 각자 화면에서 답하고, 계정 없는 게스트도 함께합니다."
+  },
+  "developer": {
+    "name": "Leafen",
+    "url": "https://leafen.org"
+  },
+  "icon": "ui/icon.svg",
+  "screen": "ui/index.html",
+  "worker": "workers/main.wasm",
+  "actions": [
+    "quizzes",
+    "save",
+    "remove",
+    "start",
+    "results",
+    "referee"
+  ],
+  "reads": [
+    "quizzes",
+    "results"
+  ],
+  "realtime": {
+    "maxParticipants": 200,
+    "maxRooms": 50,
+    "action": "referee",
+    "loop": true
+  },
+  "guests": {
+    "maxPerRoom": 100
+  },
+  "kv": {
+    "maxBytes": 1048576,
+    "maxTtlSeconds": 86400
+  },
+  "device": [
+    "clipboard-write"
+  ],
+  "devices": [
+    "desktop",
+    "mobile"
+  ],
+  "license": "Apache-2.0",
+  "changes": {
+    "en": "The first version.",
+    "ko": "첫 판."
+  },
+  "storage": {
+    "migrations": [
+      "CREATE TABLE quizzes (id INTEGER PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, questions TEXT NOT NULL, updated TEXT NOT NULL)",
+      "CREATE TABLE games (id INTEGER PRIMARY KEY, quiz INTEGER NOT NULL, host TEXT NOT NULL, room TEXT NOT NULL UNIQUE, started TEXT NOT NULL, ended TEXT NOT NULL DEFAULT '', board TEXT NOT NULL DEFAULT '[]')"
+    ]
+  }
+}
