@@ -262,6 +262,20 @@ func callAsApp(organization, method, path string, body any) (reply, error) {
 	return answer, err
 }
 
+// callAsPerson asks the pages' API in the app's place in an organization as
+// the run's person: its tables as they may use them and their own
+// (perPerson), which GET /api/leafen/v1/app-data maps too. What asks them
+// first answers status 202 and waits for their yes.
+func callAsPerson(organization, method, path string, body any) (reply, error) {
+	answer := reply{}
+	request := map[string]any{"as": "app", "person": true, "organization": organization, "method": method, "path": path}
+	if body != nil {
+		request["body"] = body
+	}
+	err := ask(leafenCall, request, &answer)
+	return answer, err
+}
+
 // notify tells the person the run is for, and tell someone else; pressing it
 // opens the app's page at open.
 func notify(title, text string) error { return tell("", title, text, "") }
