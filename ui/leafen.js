@@ -152,6 +152,15 @@ export async function setValue(value) {
   if (!result.ok) throw Object.assign(new Error(result.message ?? "The value wasn't written."), { code: result.error });
 }
 
+/**
+ * Keeps a block's settings in the page (a JSON object of at most 8 KB), for
+ * everyone who sees it; a refusal is an error with the page's words.
+ */
+export async function setProps(props) {
+  const result = await ask({ leafen: "blockProps", props });
+  if (!result.ok) throw Object.assign(new Error(result.message ?? "The block's settings weren't kept."), { code: result.error });
+}
+
 /** Says a property editor is done: the page closes its box. */
 export const closeEditor = () => send({ leafen: "closeEditor" });
 
