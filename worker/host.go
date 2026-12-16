@@ -74,6 +74,9 @@ func leafenRoomNext(offset uint64) uint64
 //go:wasmimport extism:host/user leafen_room_send
 func leafenRoomSend(offset uint64) uint64
 
+//go:wasmimport extism:host/user leafen_body_read
+func leafenBodyRead(offset uint64) uint64
+
 //go:wasmimport extism:host/user leafen_socket_open
 func leafenSocketOpen(offset uint64) uint64
 
@@ -345,4 +348,15 @@ func roomNext(waitMs int) (roomHeard, error) {
 // roomSend tells everyone in the room, from the room's loop alone.
 func roomSend(message string) error {
 	return ask(leafenRoomSend, map[string]any{"message": message}, &struct{}{})
+}
+
+// bodyRead reads up to length bytes (a megabyte at most) at offset of the
+// body an endpoint's run was told as bodyFile, and says whether it ends there.
+func bodyRead(offset int64, length int) ([]byte, bool, error) {
+	answer := struct {
+		Data []byte `json:"data"`
+		End  bool   `json:"end"`
+	}{}
+	err := ask(leafenBodyRead, map[string]any{"offset": offset, "length": length}, &answer)
+	return answer.Data, answer.End, err
 }
