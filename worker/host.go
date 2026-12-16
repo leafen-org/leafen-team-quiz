@@ -142,12 +142,22 @@ type told struct {
 		Change       json.RawMessage `json:"change"`
 		At           string          `json:"at"`
 	} `json:"event"`
-	// From is where in a page the action was run from, what there is of it.
+	// From is where in a page the action was run from, what there is of it
+	// — or, for the action a room's messages run (the manifest's realtime),
+	// who sent the message: a person by their ID, or a guest, with the name
+	// they go by.
 	From struct {
-		Page  string `json:"page"`
-		Block string `json:"block"`
-		Row   string `json:"row"`
+		Page   string `json:"page"`
+		Block  string `json:"block"`
+		Row    string `json:"row"`
+		Person string `json:"person"`
+		Guest  string `json:"guest"`
+		Name   string `json:"name"`
 	} `json:"from"`
+	// Room and Message are the room and the text a screen sent it, for the
+	// action a room's messages run; empty for any other run.
+	Room    string `json:"room"`
+	Message string `json:"message"`
 	Schedule *struct {
 		Key string `json:"key"`
 		Due string `json:"due"`
@@ -350,7 +360,7 @@ func rest(ms int) bool {
 
 // roomHeard is what a room's loop hears (the manifest's realtime.loop): the
 // messages its people sent since, with who sent each — a person by their ID,
-// a guest by the link's, each with the name they go by — whether to stop
+// a guest by their visit's, each with the name they go by — whether to stop
 // now, and how many are in the room.
 type roomHeard struct {
 	Messages []string     `json:"messages"`
