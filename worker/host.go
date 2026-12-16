@@ -116,7 +116,8 @@ func load(offset uint64) []byte {
 type told struct {
 	Input json.RawMessage `json:"input"`
 	Now   string          `json:"now"`
-	// Language is what a question for the person is worded in.
+	// Language is the person's language in Leafen ("en", "ko" …), for the
+	// words a run for them writes them, its questions included.
 	Language string `json:"language"`
 	Person   *struct {
 		ID   string `json:"id"`

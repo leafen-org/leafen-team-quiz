@@ -29,6 +29,6 @@ if [ "$(git rev-parse "$tag^{commit}")" != "$(git rev-parse HEAD)" ] || [ -n "$(
 fi
 mkdir -p dist
 "$leafen" app build . -o "dist/$slug-$version.unsigned.zip"
-"$leafen" platform-app sign "dist/$slug-$version.unsigned.zip" --key "$key" -o "dist/$slug-$version.zip"
+"$leafen" app sign "dist/$slug-$version.unsigned.zip" --key "$key" -o "dist/$slug-$version.zip"
 rm -f "dist/${slug:?}-${version:?}.unsigned.zip"
 (cd dist && shasum -a 256 "$slug-$version.zip" > SHA256SUMS && cat SHA256SUMS)
