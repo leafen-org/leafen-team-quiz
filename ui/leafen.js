@@ -6,7 +6,7 @@
 
 let next = 1;
 const waiting = new Map();
-const listeners = { context: [], props: [], answered: [] };
+const listeners = { context: [], props: [], value: [], answered: [] };
 const send = (message) => parent.postMessage(message, "*");
 const ask = (message) => new Promise((done) => { const id = next++; waiting.set(id, done); send({ ...message, id }); });
 
@@ -136,5 +136,18 @@ export async function guestLink(room, minutes) {
   return result.link;
 }
 
-/** Hears the place change: { context } or the block's settings { props }. */
+/**
+ * A property editor's new value for its cell (the context's place is
+ * "propertyEditor"), which the page writes as its person; a value the page
+ * refuses is an error with its words.
+ */
+export async function setValue(value) {
+  const result = await ask({ leafen: "setValue", value });
+  if (!result.ok) throw Object.assign(new Error(result.message ?? "The value wasn't written."), { code: result.error });
+}
+
+/** Says a property editor is done: the page closes its box. */
+export const closeEditor = () => send({ leafen: "closeEditor" });
+
+/** Hears the place change: { context }, the block's settings { props }, or a property editor's cell { value }. */
 export const on = (what, listener) => { listeners[what].push(listener); };

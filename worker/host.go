@@ -128,6 +128,20 @@ type told struct {
 	// are one of its own people there — an owner, or a member kept to none of
 	// its pages — and is nil from a server older than it.
 	Workspaces []workspace `json:"workspaces"`
+	// Organizations are where the app has a place for the person, for
+	// callAsApp: an app that declares tables or events is told them.
+	Organizations []struct {
+		ID   string `json:"id"`
+		Name string `json:"name"`
+	} `json:"organizations"`
+	// Event is the change of the app's places an event's action was run
+	// for: its rule's key, the organization, what changed, and when.
+	Event *struct {
+		Rule         string          `json:"rule"`
+		Organization string          `json:"organization"`
+		Change       json.RawMessage `json:"change"`
+		At           string          `json:"at"`
+	} `json:"event"`
 	// From is where in a page the action was run from, what there is of it.
 	From struct {
 		Page  string `json:"page"`
@@ -221,6 +235,20 @@ type reply struct {
 func get(path string) (reply, error) {
 	answer := reply{}
 	err := ask(leafenCall, map[string]string{"method": "GET", "path": path}, &answer)
+	return answer, err
+}
+
+// callAsApp asks the pages' API as the app's own account in its place in an
+// organization — its tables there, which GET /api/leafen/v1/app-data maps,
+// and nothing of anyone else's. A run for a person makes the place in one of
+// their organizations first; one for no one reaches a place made already.
+func callAsApp(organization, method, path string, body any) (reply, error) {
+	answer := reply{}
+	request := map[string]any{"as": "app", "organization": organization, "method": method, "path": path}
+	if body != nil {
+		request["body"] = body
+	}
+	err := ask(leafenCall, request, &answer)
 	return answer, err
 }
 
