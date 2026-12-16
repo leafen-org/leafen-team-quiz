@@ -156,8 +156,8 @@ type told struct {
 	} `json:"from"`
 	// Room and Message are the room and the text a screen sent it, for the
 	// action a room's messages run; empty for any other run.
-	Room    string `json:"room"`
-	Message string `json:"message"`
+	Room     string `json:"room"`
+	Message  string `json:"message"`
 	Schedule *struct {
 		Key string `json:"key"`
 		Due string `json:"due"`
