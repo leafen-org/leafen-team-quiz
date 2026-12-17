@@ -29,6 +29,9 @@ Apps › Add app, then ⋯ and either:
 Team Quiz uses none of Leafen's other services and reaches nothing outside
 Leafen. Its screen asks the browser only to copy a guest link.
 
+It speaks the 58 languages Leafen does, each person's own
+([TRANSLATIONS.md](TRANSLATIONS.md) says where the words come from).
+
 To let hosts bring guests with no account, turn on "Let people bring guests"
 in the app's "Reaching outside and secrets" window (Server admin › Apps, the
 app's ⋯). Turning it off ends every guest's visit at once.
@@ -74,6 +77,8 @@ repository.
 
 - `worker/main.go` keeps each person's quizzes and the games they started in
   the app's own SQLite file.
+- `ui/locales/<language>.json` are the screen's words, read in each person's
+  language by the SDK's `words()` (`ui/leafen.js`).
 - `worker/referee.go` is each game room's loop (`realtime.loop`): it hears who
   joins and what they answer (`roomNext`), tells everyone where the game is
   (`roomSend`), scores the quick and the right, and keeps the game in the
