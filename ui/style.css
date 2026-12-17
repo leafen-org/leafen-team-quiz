@@ -14,11 +14,13 @@ input, select { font: inherit; color: inherit; background: transparent; border: 
 .card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
 .muted { opacity: .7; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-.choices button { padding: 18px 12px; font-size: 17px; text-align: left; }
+.choices button { padding: 18px 12px; font-size: 17px; text-align: start; }
 .choices button.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, transparent); }
 .choices button.wrong { border-color: var(--bad); }
 .big { font-size: 22px; font-weight: 600; margin: 8px 0; }
 .timer { font-size: 28px; font-variant-numeric: tabular-nums; }
-ol.board { padding-left: 22px; } ol.board li { margin: 4px 0; }
+ol.board { padding-inline-start: 22px; } ol.board li { margin: 4px 0; }
 .link { font-family: ui-monospace, monospace; font-size: 13px; overflow-wrap: anywhere; }
 .error { color: var(--bad); }
+/* People's own text runs its own way (dir="auto"); an empty field's placeholder, in the screen's words, the page's. */
+:root[dir="rtl"] input[dir="auto"]:placeholder-shown { direction: rtl; }
